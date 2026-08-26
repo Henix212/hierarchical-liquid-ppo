@@ -1,6 +1,8 @@
 # pipeline/
 
-Hierarchical capital allocation: **per-cluster daily LNN** + **weekly PPO** over cluster sleeves (and an optional safe sleeve).
+Hierarchical capital allocation: **per-cluster daily LNN** + **weekly PPO** over risk-cluster sleeves and a dedicated **LNN-stables safe sleeve**.
+
+Stablecoins are excluded from HRP clustering. Each cluster LNN still has a synthetic cash leg (`r = 0`). PPO’s meta safe leg is a separate mini-LNN on USDT/USDC/DAI (`common/lnn/stable_sleeve.py`), not an HRP cluster.
 
 Shared implementations live in `common/` (model, loss, dataset, env, backtest). Variant folders hold configs, weights, and thin entrypoints.
 

@@ -8,7 +8,7 @@ Financially motivated partition of the crypto universe on the **train window onl
 2. López de Prado distance \(d = \sqrt{0.5\,(1 - \rho)}\)  
 3. Hierarchical linkage + HRP-style recursive midpoint bisection  
 4. Choose \(K\) by silhouette (minimum cluster size enforced)  
-5. Stablecoins excluded — de-risking is handled by LNN cash / safe sleeves downstream  
+5. Stablecoins excluded from HRP — each risk-cluster LNN keeps a synthetic cash leg; PPO uses a separate LNN-stables safe sleeve (not an HRP cluster)
 
 Config: `clustering/config.yaml`.
 

@@ -2,7 +2,7 @@
 
 **Hierarchical cryptocurrency portfolio allocation** combining financially motivated clustering, Liquid Neural Networks (LNNs), and Proximal Policy Optimization (PPO).
 
-Daily LNNs allocate *within* asset clusters; a weekly PPO policy allocates *across* cluster sleeves (and an optional safe sleeve). Evaluation uses an expanding annual walk-forward over 2022–2024 with a realistic transaction-cost model.
+Daily LNNs allocate *within* risk-asset clusters; a weekly PPO policy allocates *across* those cluster sleeves plus a dedicated **LNN-stables safe sleeve**. Evaluation uses an expanding annual walk-forward over 2022–2024 with a realistic transaction-cost model.
 
 ---
 
@@ -12,7 +12,7 @@ Daily LNNs allocate *within* asset clusters; a weekly PPO policy allocates *acro
 |---|---|
 | **Hierarchy** | Cluster discovery → per-cluster LNN (daily) → meta PPO (weekly) |
 | **Liquid nets** | CfC / LTC cells via [`ncps`](https://github.com/mlech26l/ncps) |
-| **RL layer** | PPO (Stable-Baselines3) over cluster sleeves + cash / stables |
+| **RL layer** | PPO (Stable-Baselines3) over cluster sleeves + LNN-stables safe sleeve |
 | **Protocol** | Expanding walk-forward folds (`2022`, `2023`, `2024`) + embargo |
 | **Costs** | Fee + impact slippage (`shared/costs.py`), applied consistently at OOS |
 | **Baselines** | Equal-weight, BTC buy-and-hold, Max-Sharpe, Min-Variance |
@@ -38,24 +38,27 @@ Four training variants isolate the effect of cost awareness and turnover penalti
                                        │
                                        ▼
               ┌────────────────────────────────────────────┐
-              │  Clustering (train only)                   │
+              │  Clustering (train only; stables excluded) │
               │  corr-distance → HRP bisection → silhouette│
               └────────────────────┬───────────────────────┘
-                                   │ clusters.json
-                     ┌─────────────┴─────────────┐
-                     ▼                           ▼
-            Per-cluster LNN (daily)      Safe sleeve (cash / LNN stables)
-            Softmax over assets + cash
-                     │                           │
-                     └─────────────┬─────────────┘
-                                   ▼
-                         Weekly PPO meta-allocator
-                         (cluster sleeves + safe leg)
-                                   │
-                                   ▼
-                      Walk-forward OOS backtest
-                      + comparison vs benchmarks
+                                   │ risk clusters.json
+                     ┌─────────────┴──────────────────────────────┐
+                     ▼                                            ▼
+            Per-cluster LNN (daily)              Dedicated LNN-stables sleeve
+            Softmax: cluster assets + cash       (USDT/USDC/DAI + inner cash;
+            (intra-cluster de-risking)            not an HRP cluster)
+                     │                                            │
+                     └──────────────────┬─────────────────────────┘
+                                        ▼
+                              Weekly PPO meta-allocator
+                              (risk-cluster sleeves + safe sleeve)
+                                        │
+                                        ▼
+                           Walk-forward OOS backtest
+                           + comparison vs benchmarks
 ```
+
+**Cash vs stables (two levels).** Stablecoins are kept out of HRP risk clusters. Each risk-cluster LNN still has a synthetic **cash** leg (`r = 0`) for intra-cluster de-risking. Separately, PPO’s meta safe leg is an **LNN-stables sleeve** (mini-LNN on USDT/USDC/DAI), not pure cash and not a clustering output — see `pipeline/common/lnn/stable_sleeve.py` (`safe_sleeve: lnn_stables`).
 
 ---
 
@@ -160,10 +163,11 @@ Walk-forward folds expand the training window each year (see `pipeline/run_walk_
 
 ## Methods (short)
 
-1. **Clustering** — López de Prado correlation distance \(d = \sqrt{\tfrac12(1-\rho)}\), hierarchical linkage, HRP-style recursive midpoint bisection; \(K\) by silhouette with a minimum cluster size. Stablecoins are excluded from clusters (handled via the safe sleeve).
-2. **LNN** — One CfC network per cluster; softmax over cluster assets **+ cash**; differentiable Sortino on next-day returns (optionally cost-penalized).
-3. **PPO** — Weekly allocation across LNN sleeve returns and a cash / LNN-stables safe leg.
-4. **Costs** — Same fee / impact model for cost-aware training and for all OOS executions.
+1. **Clustering** — López de Prado correlation distance \(d = \sqrt{\tfrac12(1-\rho)}\), hierarchical linkage, HRP-style recursive midpoint bisection; \(K\) by silhouette with a minimum cluster size. **Stablecoins are excluded** from this risk partition (they must not dilute crypto co-movement clusters).
+2. **Per-cluster LNN** — One CfC per risk cluster; softmax over cluster assets **+ synthetic cash** (`r = 0`) for intra-cluster de-risking; differentiable Sortino on next-day returns (optionally cost-penalized).
+3. **LNN-stables safe sleeve** — Separate mini-LNN on a fixed stables set (USDT/USDC/DAI, plus an inner cash leg). This is **not** an HRP cluster; it replaces synthetic meta-cash as PPO’s implementable safe allocation (`safe_sleeve: lnn_stables`, often with cash-proxy training and on-chain evaluation).
+4. **PPO** — Weekly allocation across risk-cluster LNN sleeve returns and the stables safe sleeve.
+5. **Costs** — Same fee / impact model for cost-aware training and for all OOS executions.
 
 ---
 
