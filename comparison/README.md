@@ -1,0 +1,27 @@
+# comparison/
+
+Out-of-sample evaluation of Models **A–D** against classical benchmarks under the **same** test window and transaction-cost assumptions.
+
+## Run
+
+```bash
+PYTHONPATH=. python -m comparison.compare_models
+```
+
+Additional scripts:
+
+| Script | Purpose |
+|--------|---------|
+| `equal_weight_benchmark.py` | Weekly equal-weight baseline |
+| `mvo_benchmarks.py` | Max-Sharpe / Min-Variance |
+| `simple_portfolios.py` | Simple OOS portfolio baselines |
+| `lnn_vs_ew_sleeves.py` | LNN sleeve vs equal-weight sleeve ablation |
+| `metrics.py` | Shared performance metrics |
+
+## Outputs
+
+- `results/comparison_table.csv`
+- `results/plots/equity_curves.png`
+- `results/plots/drawdowns.png`
+- `results/plots/turnover_cost.png`
+- `results/ew_daily_history.csv`

@@ -1,0 +1,52 @@
+{
+  "cluster_id": 2,
+  "assets": [
+    "algorand_4030",
+    "aragon_1680",
+    "binance-coin_1839",
+    "chainlink_1975",
+    "cosmos_3794",
+    "ftx-token_4195",
+    "horizen_1698",
+    "huobi-token_2502",
+    "kucoin-shares_2087",
+    "matic-network_3890",
+    "nano_1567",
+    "okb_3897",
+    "rlc_1637",
+    "theta_2416",
+    "waves_1274"
+  ],
+  "feature_names": [
+    "ret_1d",
+    "ret_5d",
+    "ret_20d",
+    "ret_60d",
+    "price_velocity",
+    "price_acceleration",
+    "ewma_vol",
+    "vol_z",
+    "vol_60d",
+    "dd_20d",
+    "dd_60d",
+    "volume_velocity",
+    "rel_volume",
+    "momentum_z",
+    "cluster_corr_20d"
+  ],
+  "input_dim": 225,
+  "output_dim": 15,
+  "include_cash": false,
+  "cash_return": 0.0,
+  "seq_len": 24,
+  "layer_sizes": [
+    64,
+    64
+  ],
+  "cell_type": "cfc",
+  "pooling": "mean",
+  "cost_aware": false,
+  "checkpoint": "/Users/hugo/Documents/A ranger/IUM/research/Version_update/pipeline/no_turnover_penalty/walk_forward/fold_2022/lnn/2/2.pt",
+  "n_train": 608,
+  "n_val": 184
+}

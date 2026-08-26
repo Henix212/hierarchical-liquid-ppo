@@ -1,0 +1,46 @@
+# pipeline/
+
+Hierarchical capital allocation: **per-cluster daily LNN** + **weekly PPO** over cluster sleeves (and an optional safe sleeve).
+
+Shared implementations live in `common/` (model, loss, dataset, env, backtest). Variant folders hold configs, weights, and thin entrypoints.
+
+## Variants
+
+| Key | Path | LNN objective | PPO reward |
+|:---:|------|---------------|------------|
+| A | `no_transaction_costs/` | Gross Sortino | Gross weekly return |
+| B | `with_transaction_costs/` | Sortino − fee×turnover | Net of costs |
+| C | `no_turnover_penalty/` | Gross Sortino + turnover regularizer | Gross − turnover penalty |
+| D | `with_turnover_penalty/` | Sortino − fee×turnover + regularizer | Net − turnover penalty |
+
+All OOS backtests use the same cost model from `shared/costs.py` when costs are applied at execution.
+
+## Walk-forward (recommended)
+
+Expanding annual folds (`2022` / `2023` / `2024`): recluster → train LNNs → train PPO → year backtest → stitch histories.
+
+```bash
+PYTHONPATH=. python -m pipeline.run_walk_forward
+```
+
+Useful flags (see `python -m pipeline.run_walk_forward --help`):
+
+- select variants / folds
+- reuse existing cluster or weight artifacts when iterating
+
+Outputs per variant:
+
+- `pipeline/<variant>/walk_forward/fold_YYYY/` — fold artifacts
+- `pipeline/<variant>/backtest/results/` — stitched daily / weekly histories + `summary.json`
+
+## Single-stage entry points
+
+When present under a variant:
+
+```bash
+PYTHONPATH=. python -m pipeline.<variant>.lnn.train_lnn
+PYTHONPATH=. python -m pipeline.<variant>.ppo.train_ppo
+PYTHONPATH=. python -m pipeline.<variant>.backtest.run_oos_backtest
+```
+
+Replace `<variant>` with e.g. `no_transaction_costs` or `with_transaction_costs`.

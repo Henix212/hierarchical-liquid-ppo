@@ -1,0 +1,14 @@
+{
+  "policy_path": "/Users/hugo/Documents/A ranger/IUM/research/Version_update/pipeline/no_turnover_penalty/ppo/weights/best/best_model.zip",
+  "vecnormalize_path": "/Users/hugo/Documents/A ranger/IUM/research/Version_update/pipeline/no_turnover_penalty/ppo/weights/vecnormalize.pkl",
+  "apply_costs": false,
+  "total_timesteps": 80000,
+  "initial_capital": 10000.0,
+  "rebalance_days": 7,
+  "include_meta_cash": true,
+  "cash_return": 0.0,
+  "drawdown_penalty": 0.05,
+  "stress_cash_bonus": 0.15,
+  "stress_dd_threshold": 0.2,
+  "turnover_penalty": 0.03
+}

@@ -1,0 +1,25 @@
+seed: 42
+learning_rate: 0.0003
+n_steps: 512
+batch_size: 64
+gamma: 0.99
+ent_coef: 0.03
+total_timesteps: 80000
+eval_freq: 2000
+policy_net_arch: [128, 128]
+include_meta_cash: true
+cash_return: 0.0  # fallback only if safe_sleeve is cash
+safe_sleeve: lnn_stables
+safe_sleeve_floor_cash: true
+safe_sleeve_train_as_cash: true
+drawdown_penalty: 0.25
+stress_cash_bonus: 0.40
+stress_dd_threshold: 0.10
+stress_risk_penalty: 0.35
+reward_type: sortino
+regime_short: 7
+regime_long: 30
+# Implementability: same weekly weight caps as Model B
+action_ema_alpha: 0.55
+max_turnover_l1: 0.28
+max_cash_delta: 0.25

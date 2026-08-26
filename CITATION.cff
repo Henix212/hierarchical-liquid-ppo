@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "Hierarchical Liquid PPO"
+abstract: >-
+  Hierarchical cryptocurrency portfolio allocation combining financially
+  motivated clustering, Liquid Neural Networks (LNNs), and Proximal Policy
+  Optimization (PPO), evaluated with expanding walk-forward out-of-sample
+  backtests and realistic transaction costs.
+authors:
+  - family-names: "Pereira de Almeida"
+    given-names: "Hugo Gabriel"
+    
+repository-code: "https://github.com/Henix212/hierarchical-liquid-ppo"
+license: MIT
+version: "0.1.0"
+date-released: "2026-08-26"
+keywords:
+  - reinforcement-learning
+  - liquid-neural-networks
+  - portfolio-optimization
+  - cryptocurrency
+  - hierarchical-risk-parity
+  - PPO

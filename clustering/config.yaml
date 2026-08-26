@@ -1,0 +1,9 @@
+k_min: 3
+k_max: 4
+linkage: average
+min_coverage: 0.70
+stability_window: 365
+stability_step: 90
+silhouette_tolerance: 0.03
+min_cluster_size: 5
+exclude_stables: true

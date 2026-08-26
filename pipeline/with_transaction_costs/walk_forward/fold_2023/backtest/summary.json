@@ -1,0 +1,19 @@
+{
+  "split": "test",
+  "initial_capital": 10000.0,
+  "final_wealth": 18062.659784553136,
+  "total_return": 0.8062659784553137,
+  "avg_weekly_turnover": 0.029396068027944696,
+  "cumulative_rebalance_cost": 0.006908075986567003,
+  "n_weeks": 47,
+  "n_days": 358,
+  "include_meta_cash": true,
+  "avg_meta_cash": 0.2726639219927259,
+  "avg_btc": 0.0,
+  "safe_sleeve": "ew_stables",
+  "cost_model": {
+    "fee_bps": 50.0,
+    "half_spread_bps": 0.0,
+    "impact_coef": 0.1
+  }
+}

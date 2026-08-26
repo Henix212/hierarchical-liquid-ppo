@@ -1,0 +1,9 @@
+{
+  "method": "Hierarchical agglomerative clustering on Lopez-de-Prado correlation distance",
+  "distance": "sqrt(0.5*(1-corr))",
+  "linkage": "average",
+  "chosen_k": 3,
+  "best_silhouette": 0.017485117711694975,
+  "stability_mean_ari": 0.5048268733850129,
+  "notes": "Clusters group assets that co-move (low distance = high correlation). K chosen by maximizing silhouette on the precomputed distance matrix using the training window only. Rolling ARI measures assignment stability."
+}

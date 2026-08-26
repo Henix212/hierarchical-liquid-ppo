@@ -1,0 +1,19 @@
+seed: 42
+learning_rate: 0.0003
+n_steps: 512
+batch_size: 64
+gamma: 0.99
+ent_coef: 0.03
+total_timesteps: 80000
+eval_freq: 2000
+policy_net_arch:
+- 128
+- 128
+include_meta_cash: true
+cash_return: 0.0
+drawdown_penalty: 0.05
+stress_cash_bonus: 0.15
+stress_dd_threshold: 0.2
+turnover_penalty: 0.03
+initial_capital: 10000.0
+rebalance_days: 7

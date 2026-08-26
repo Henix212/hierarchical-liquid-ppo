@@ -1,0 +1,92 @@
+{
+  "0": {
+    "size": 30,
+    "tag_counts": {
+      "other": 26,
+      "L1_bluechip": 2,
+      "L1_alt": 1,
+      "DeFi": 1
+    },
+    "assets": [
+      "0x_1896",
+      "augur_1104",
+      "bancor_1727",
+      "band-protocol_4679",
+      "basic-attention-token_1697",
+      "bitcoin-cash_1831",
+      "bitcoin-gold_2083",
+      "bitcoin-sv_3602",
+      "bitcoin_1",
+      "cardano_2010",
+      "dash_131",
+      "decred_1168",
+      "eos_1765",
+      "ethereum-classic_1321",
+      "ethereum_1027",
+      "gas_1785",
+      "lisk_1214",
+      "litecoin_2",
+      "maker_1518",
+      "monero_328",
+      "neo_1376",
+      "omisego_1808",
+      "ontology_2566",
+      "qtum_1684",
+      "stellar_512",
+      "synthetix-network-token_2586",
+      "tezos_2011",
+      "thorchain_4157",
+      "xrp_52",
+      "zcash_1437"
+    ]
+  },
+  "1": {
+    "size": 15,
+    "tag_counts": {
+      "other": 14,
+      "meme": 1
+    },
+    "assets": [
+      "chiliz_4066",
+      "dogecoin_74",
+      "enjin-coin_2130",
+      "filecoin_2280",
+      "livepeer_3640",
+      "melon_1552",
+      "metal_1788",
+      "numeraire_1732",
+      "prometeus_4120",
+      "quant_3155",
+      "rsk-smart-bitcoin_3626",
+      "swipe_4279",
+      "terra-luna_4172",
+      "uquid-coin_2273",
+      "usdk_4064"
+    ]
+  },
+  "2": {
+    "size": 15,
+    "tag_counts": {
+      "other": 13,
+      "exchange": 1,
+      "oracle_infra": 1
+    },
+    "assets": [
+      "algorand_4030",
+      "aragon_1680",
+      "binance-coin_1839",
+      "chainlink_1975",
+      "cosmos_3794",
+      "ftx-token_4195",
+      "horizen_1698",
+      "huobi-token_2502",
+      "kucoin-shares_2087",
+      "matic-network_3890",
+      "nano_1567",
+      "okb_3897",
+      "rlc_1637",
+      "theta_2416",
+      "waves_1274"
+    ]
+  }
+}

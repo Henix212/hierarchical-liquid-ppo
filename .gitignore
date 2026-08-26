@@ -1,0 +1,57 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.eggs/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Virtual environments
+.venv/
+venv/
+env/
+.env
+.env.*
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Large market data (place locally; see data/README.md)
+data/processed/*.parquet
+!data/processed/.gitkeep
+
+# Model checkpoints & SB3 archives
+**/*.pt
+**/*.pth
+**/*.ckpt
+**/*.zip
+
+# Training / walk-forward logs
+*.log
+**/*.log
+
+# Experimental weight snapshots (keep README notes)
+pipeline/**/snapshots/**
+!pipeline/**/snapshots/**/
+!pipeline/**/snapshots/**/README.md
+
+# Local experiment dumps
+**/tensorboard/
+**/tb_logs/
+**/wandb/
+
+# Jupyter / runtime
+*.tmp
+*.bak

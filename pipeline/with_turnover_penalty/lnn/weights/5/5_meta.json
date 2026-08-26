@@ -1,0 +1,45 @@
+{
+  "cluster_id": 5,
+  "assets": [
+    "band-protocol_4679",
+    "bitcoin-cash_1831",
+    "eos_1765",
+    "ethereum-classic_1321",
+    "litecoin_2",
+    "ontology_2566",
+    "rlc_1637",
+    "tellor_4944"
+  ],
+  "feature_names": [
+    "ret_1d",
+    "ret_5d",
+    "ret_20d",
+    "ret_60d",
+    "price_velocity",
+    "price_acceleration",
+    "ewma_vol",
+    "vol_z",
+    "vol_60d",
+    "dd_20d",
+    "dd_60d",
+    "volume_velocity",
+    "rel_volume",
+    "momentum_z",
+    "cluster_corr_20d"
+  ],
+  "input_dim": 120,
+  "output_dim": 8,
+  "include_cash": false,
+  "cash_return": 0.0,
+  "seq_len": 24,
+  "layer_sizes": [
+    64,
+    64
+  ],
+  "cell_type": "cfc",
+  "pooling": "mean",
+  "cost_aware": true,
+  "checkpoint": "/Users/hugo/Documents/A ranger/IUM/research/Version_update/pipeline/with_turnover_penalty/lnn/weights/5/5.pt",
+  "n_train": 497,
+  "n_val": 184
+}

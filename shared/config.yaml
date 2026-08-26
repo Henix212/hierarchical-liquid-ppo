@@ -1,0 +1,29 @@
+# Shared chronological splits and cost assumptions for all stages.
+# Clustering / LNN / PPO training never touch the test window.
+
+seed: 42
+initial_capital: 10000.0
+
+splits:
+  train_start: "2019-01-01"
+  train_end: "2021-06-30"
+  val_start: "2021-07-01"
+  val_end: "2021-12-31"
+  embargo_days: 30
+  test_start: "2022-01-01"
+  test_end: "2024-12-31"
+
+universe:
+  min_coverage: 0.70
+  path: "data/processed/filtered_cryptos.txt"
+
+costs:
+  # Applied at OOS execution for ALL strategies (and during cost-aware training).
+  fee_bps: 50.0
+  half_spread_bps: 0.0
+  impact_coef: 0.1
+  volume_lookback: 20
+  rng_seed: 42
+
+annualization_days: 365
+ppo_rebalance_days: 7

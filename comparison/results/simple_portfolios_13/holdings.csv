@@ -1,0 +1,13 @@
+portfolio,family,cluster_id,n_assets,assets
+best_crypto_cluster_0,best_of_cluster,0,1,thorchain_4157
+equal_weight_cluster_0,equal_weight_cluster,0,30,"0x_1896,augur_1104,bancor_1727,band-protocol_4679,basic-attention-token_1697,bitcoin-cash_1831,bitcoin-gold_2083,bitcoin-sv_3602,bitcoin_1,cardano_2010,dash_131,decred_1168,eos_1765,ethereum-classic_1321,ethereum_1027,gas_1785,lisk_1214,litecoin_2,maker_1518,monero_328,neo_1376,omisego_1808,ontology_2566,qtum_1684,stellar_512,synthetix-network-token_2586,tezos_2011,thorchain_4157,xrp_52,zcash_1437"
+best_volume_cluster_0,best_volume_cluster,0,1,bitcoin_1
+best_crypto_cluster_1,best_of_cluster,1,1,uquid-coin_2273
+equal_weight_cluster_1,equal_weight_cluster,1,15,"chiliz_4066,dogecoin_74,enjin-coin_2130,filecoin_2280,livepeer_3640,melon_1552,metal_1788,numeraire_1732,prometeus_4120,quant_3155,rsk-smart-bitcoin_3626,swipe_4279,terra-luna_4172,uquid-coin_2273,usdk_4064"
+best_volume_cluster_1,best_volume_cluster,1,1,uquid-coin_2273
+best_crypto_cluster_2,best_of_cluster,2,1,matic-network_3890
+equal_weight_cluster_2,equal_weight_cluster,2,15,"algorand_4030,aragon_1680,binance-coin_1839,chainlink_1975,cosmos_3794,ftx-token_4195,horizen_1698,huobi-token_2502,kucoin-shares_2087,matic-network_3890,nano_1567,okb_3897,rlc_1637,theta_2416,waves_1274"
+best_volume_cluster_2,best_volume_cluster,2,1,binance-coin_1839
+best_of_each_cluster,best_of_each_cluster,-1,3,"thorchain_4157,uquid-coin_2273,matic-network_3890"
+best_volume_of_each_cluster,best_volume_of_each_cluster,-1,3,"bitcoin_1,uquid-coin_2273,binance-coin_1839"
+equal_weight_all,equal_weight_all,-1,60,"bitcoin_1,ethereum_1027,uquid-coin_2273,bitcoin-cash_1831,litecoin_2,binance-coin_1839,bitcoin-sv_3602,maker_1518,dash_131,monero_328,ethereum-classic_1321,zcash_1437,filecoin_2280,chainlink_1975,neo_1376,eos_1765,rsk-smart-bitcoin_3626,cosmos_3794,huobi-token_2502,qtum_1684,okb_3897,xrp_52,bitcoin-gold_2083,horizen_1698,decred_1168,cardano_2010,ftx-token_4195,terra-luna_4172,omisego_1808,band-protocol_4679,waves_1274,synthetix-network-token_2586,theta_2416,tezos_2011,augur_1104,numeraire_1732,dogecoin_74,swipe_4279,matic-network_3890,thorchain_4157,nano_1567,ontology_2566,stellar_512,prometeus_4120,melon_1552,bancor_1727,algorand_4030,rlc_1637,enjin-coin_2130,aragon_1680,gas_1785,livepeer_3640,quant_3155,metal_1788,usdk_4064,basic-attention-token_1697,chiliz_4066,0x_1896,kucoin-shares_2087,lisk_1214"
