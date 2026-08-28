@@ -1,0 +1,11 @@
+{
+  "variant": "with_transaction_costs",
+  "oos_start": "2022-01-01",
+  "oos_end": "2024-12-31",
+  "cluster_ids": [
+    0,
+    1,
+    2
+  ],
+  "lnn_weights_dir": "/Users/hugo/Desktop/hierarchical-liquid-ppo/pipeline/with_transaction_costs/lnn/weights"
+}

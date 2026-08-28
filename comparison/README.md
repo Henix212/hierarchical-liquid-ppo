@@ -16,6 +16,7 @@ Additional scripts:
 | `mvo_benchmarks.py` | Max-Sharpe / Min-Variance |
 | `simple_portfolios.py` | Simple OOS portfolio baselines |
 | `lnn_vs_ew_sleeves.py` | LNN sleeve vs equal-weight sleeve ablation |
+| `export_model_b_lnn_weights.py` | Export Model B full intra-cluster LNN weights (CSV) |
 | `metrics.py` | Shared performance metrics |
 
 ## Outputs
@@ -25,3 +26,4 @@ Additional scripts:
 - `results/plots/drawdowns.png`
 - `results/plots/turnover_cost.png`
 - `results/ew_daily_history.csv`
+- `results/model_b_lnn_weights/` — Model B intra-cluster LNN weights (`cluster_*_weekly.csv` matches notebook stackplots)
