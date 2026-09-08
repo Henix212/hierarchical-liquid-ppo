@@ -71,6 +71,42 @@ def drift_weights(weights: np.ndarray, asset_returns: np.ndarray) -> np.ndarray:
     return (values / total).astype(np.float64)
 
 
+def drift_torch(weights: torch.Tensor, asset_returns: torch.Tensor) -> torch.Tensor:
+    """Drift portfolio weights by realized returns; last dim is positions."""
+    values = weights * (1.0 + asset_returns)
+    totals = values.sum(dim=-1, keepdim=True).clamp(min=1e-12)
+    return values / totals
+
+
+def sequential_prev_weights(
+    weights: torch.Tensor,
+    asset_returns: torch.Tensor,
+    prev_carry: torch.Tensor | None,
+    *,
+    include_cash: bool,
+    cash_return: float = 0.0,
+) -> tuple[torch.Tensor, torch.Tensor]:
+    """Build per-step prev weights for turnover: EW/carry then drift(w_{t-1}, r_{t-1}).
+
+    Returns (prev [B, P], next_carry [P]) for the following batch.
+    """
+    w = weights.detach()
+    b, p = w.shape
+    if prev_carry is None:
+        prev_carry = w.new_full((p,), 1.0 / p)
+
+    if b == 1:
+        ext = extended_returns(asset_returns, include_cash, cash_return)
+        return prev_carry.unsqueeze(0), drift_torch(w, ext).squeeze(0)
+
+    ext_hist = extended_returns(asset_returns[:-1], include_cash, cash_return)
+    drifted = drift_torch(w[:-1], ext_hist)
+    prev = torch.cat([prev_carry.unsqueeze(0), drifted], dim=0)
+    ext_last = extended_returns(asset_returns[-1:], include_cash, cash_return)
+    next_carry = drift_torch(w[-1:], ext_last).squeeze(0)
+    return prev, next_carry
+
+
 def assert_simplex(weights: np.ndarray, atol: float = 1e-5) -> None:
     if np.any(weights < -atol):
         raise AssertionError("Weights must be non-negative.")

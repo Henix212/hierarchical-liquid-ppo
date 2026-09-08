@@ -39,22 +39,21 @@ class ClusterLoaders:
 
 
 class ClusterPortfolioDataset(Dataset):
+    """Sequences + forward returns. Prev portfolio weights are built in the train loop."""
+
     def __init__(
         self,
         x_seq: np.ndarray,
         forward_returns: np.ndarray,
-        n_positions: int,
     ) -> None:
         self.x_seq = torch.tensor(x_seq, dtype=torch.float32)
         self.forward_returns = torch.tensor(forward_returns, dtype=torch.float32)
-        uniform = torch.full((n_positions,), 1.0 / n_positions, dtype=torch.float32)
-        self.prev_weights = uniform.unsqueeze(0).expand(len(x_seq), -1).clone()
 
     def __len__(self) -> int:
         return len(self.x_seq)
 
-    def __getitem__(self, index: int) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
-        return self.x_seq[index], self.forward_returns[index], self.prev_weights[index]
+    def __getitem__(self, index: int) -> tuple[torch.Tensor, torch.Tensor]:
+        return self.x_seq[index], self.forward_returns[index]
 
 
 def prepare_cluster_panel(assets: list[str]) -> ClusterPanel:
@@ -133,12 +132,12 @@ def build_cluster_dataloaders(
 
     n_positions = n_portfolio_positions(len(assets), include_cash)
     train_loader = DataLoader(
-        ClusterPortfolioDataset(x_train, y_train, n_positions),
+        ClusterPortfolioDataset(x_train, y_train),
         batch_size=batch_size,
         shuffle=False,
     )
     val_loader = DataLoader(
-        ClusterPortfolioDataset(x_val, y_val, n_positions),
+        ClusterPortfolioDataset(x_val, y_val),
         batch_size=batch_size,
         shuffle=False,
     )

@@ -11,7 +11,7 @@ from torch.utils.data import DataLoader
 from pipeline.common.lnn.dataset import ClusterLoaders, build_cluster_dataloaders, save_scaler
 from pipeline.common.lnn.losses import PortfolioLoss
 from pipeline.common.lnn.model import LiquidNetwork
-from shared.portfolio import portfolio_return, softmax_weights
+from shared.portfolio import portfolio_return, sequential_prev_weights, softmax_weights
 from shared.splits import SplitSpec
 from shared.utils import ensure_dir, set_seed, setup_logger
 
@@ -27,7 +27,8 @@ def _val_sortino(
 ) -> float:
     model.eval()
     rets: list[torch.Tensor] = []
-    for x_seq, fwd, _prev in loader:
+    for batch in loader:
+        x_seq, fwd = batch[0], batch[1]
         weights = softmax_weights(model(x_seq.to(device)))
         port = portfolio_return(
             weights, fwd.to(device), include_cash=include_cash, cash_return=cash_return
@@ -77,10 +78,18 @@ def train_lnn_model(
         model.train()
         total = 0.0
         n = 0
-        for x_seq, fwd, prev in train_loader:
-            x_seq, fwd, prev = x_seq.to(device), fwd.to(device), prev.to(device)
+        prev_carry: torch.Tensor | None = None
+        for batch in train_loader:
+            x_seq, fwd = batch[0].to(device), batch[1].to(device)
             optimizer.zero_grad()
             weights = softmax_weights(model(x_seq))
+            prev, prev_carry = sequential_prev_weights(
+                weights,
+                fwd,
+                prev_carry,
+                include_cash=include_cash,
+                cash_return=cash_return,
+            )
             loss = criterion(weights, fwd, prev)
             loss.backward()
             optimizer.step()
