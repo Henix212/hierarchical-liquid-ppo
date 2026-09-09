@@ -46,3 +46,13 @@ PYTHONPATH=. python -m pipeline.<variant>.backtest.run_oos_backtest
 ```
 
 Replace `<variant>` with e.g. `no_transaction_costs` or `with_transaction_costs`.
+
+## Flat LNN baseline (no clustering)
+
+Single cost-aware LNN over the full risk universe (~60 cryptos, no PPO). Compared as **`flat_lnn_B`** in `comparison/compare_models`.
+
+```bash
+PYTHONPATH=. python -m pipeline.flat_lnn.run_walk_forward
+```
+
+See [`flat_lnn/README.md`](flat_lnn/README.md).

@@ -15,7 +15,7 @@ Daily LNNs allocate *within* risk-asset clusters; a weekly PPO policy allocates 
 | **RL layer** | PPO (Stable-Baselines3) over cluster sleeves + LNN-stables safe sleeve |
 | **Protocol** | Expanding walk-forward folds (`2022`, `2023`, `2024`) + embargo |
 | **Costs** | Fee + impact slippage (`shared/costs.py`), applied consistently at OOS |
-| **Baselines** | Equal-weight, BTC buy-and-hold, Max-Sharpe, Min-Variance |
+| **Baselines** | Equal-weight, BTC buy-and-hold, Max-Sharpe, Min-Variance, **flat LNN** (no clustering) |
 
 Four training variants isolate the effect of cost awareness and turnover penalties:
 
@@ -121,6 +121,9 @@ python -m pipeline.run_walk_forward
 
 # Benchmarks & comparison table / plots
 python -m comparison.compare_models
+
+# Flat LNN baseline (optional; included in comparison as flat_lnn_B)
+python -m pipeline.flat_lnn.run_walk_forward
 
 # Tests
 python -m pytest tests/pipeline/ -q

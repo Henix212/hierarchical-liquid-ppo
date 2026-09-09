@@ -1,0 +1,50 @@
+[
+  {
+    "split": "test",
+    "initial_capital": 10000.0,
+    "final_wealth": 1871.5960657640899,
+    "total_return": -0.812840393423591,
+    "avg_daily_turnover": 0.06598574998221074,
+    "cumulative_cost": 0.12042399371753461,
+    "n_days": 365,
+    "n_assets": 60,
+    "cost_model": {
+      "fee_bps": 50.0,
+      "half_spread_bps": 0.0,
+      "impact_coef": 0.1
+    },
+    "fold": "2022"
+  },
+  {
+    "split": "test",
+    "initial_capital": 10000.0,
+    "final_wealth": 16944.63129188551,
+    "total_return": 0.694463129188551,
+    "avg_daily_turnover": 0.04829817961283181,
+    "cumulative_cost": 0.08645374150696893,
+    "n_days": 358,
+    "n_assets": 60,
+    "cost_model": {
+      "fee_bps": 50.0,
+      "half_spread_bps": 0.0,
+      "impact_coef": 0.1
+    },
+    "fold": "2023"
+  },
+  {
+    "split": "test",
+    "initial_capital": 10000.0,
+    "final_wealth": 9619.679621932333,
+    "total_return": -0.03803203780676667,
+    "avg_daily_turnover": 0.059023132541783305,
+    "cumulative_cost": 0.053711050613022795,
+    "n_days": 182,
+    "n_assets": 60,
+    "cost_model": {
+      "fee_bps": 50.0,
+      "half_spread_bps": 0.0,
+      "impact_coef": 0.1
+    },
+    "fold": "2024"
+  }
+]

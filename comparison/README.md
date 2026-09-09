@@ -19,6 +19,8 @@ Additional scripts:
 | `export_model_b_lnn_weights.py` | Export Model B full intra-cluster LNN weights (CSV) |
 | `metrics.py` | Shared performance metrics |
 
+Flat LNN baseline (no clustering): run `pipeline.flat_lnn.run_walk_forward` first, then `compare_models` picks up **`flat_lnn_B`** automatically.
+
 ## Outputs
 
 - `results/comparison_table.csv`

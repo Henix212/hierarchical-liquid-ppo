@@ -155,6 +155,7 @@ def main() -> None:
         "B_cost_aware": PROJECT_ROOT / "pipeline" / "with_transaction_costs" / "backtest" / "results",
         "C_no_cost_turnover": PROJECT_ROOT / "pipeline" / "no_turnover_penalty" / "backtest" / "results",
         "D_cost_turnover": PROJECT_ROOT / "pipeline" / "with_turnover_penalty" / "backtest" / "results",
+        "flat_lnn_B": PROJECT_ROOT / "pipeline" / "flat_lnn" / "backtest" / "results",
     }
 
     loaded: dict[str, pd.DataFrame] = {}
