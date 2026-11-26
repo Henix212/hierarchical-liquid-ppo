@@ -43,13 +43,21 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8.0"]
+notebook = ["jupyter>=1.0", "ipykernel>=6.0"]
+
+[dependency-groups]
+dev = ["pytest>=8.0"]
+notebook = ["jupyter>=1.0", "ipykernel>=6.0"]
 
 [project.urls]
 Homepage = "https://github.com/Henix212/hierarchical-liquid-ppo"
 Repository = "https://github.com/Henix212/hierarchical-liquid-ppo"
 
 [tool.setuptools.packages.find]
-include = ["shared*", "clustering*", "pipeline*", "comparison*"]
+include = ["shared*", "clustering*", "pipeline*", "comparison*", "scripts*"]
+
+[tool.uv]
+package = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

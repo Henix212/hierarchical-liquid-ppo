@@ -20,6 +20,10 @@ env/
 .env
 .env.*
 
+# uv
+# Keep uv.lock committed for reproducible installs.
+.python-version.bak
+
 # OS / IDE
 .DS_Store
 Thumbs.db
