@@ -285,6 +285,25 @@ def main() -> None:
         default=None,
         help="Optional subset of variants to run (e.g. C). Default: all A B C D.",
     )
+    parser.add_argument(
+        "--encoder-type",
+        type=str,
+        default=None,
+        help="Override LNN encoder (cfc|ltc|lstm|gru|mlp). Writes under pipeline/ablations/<encoder>/ when set.",
+    )
+    parser.add_argument(
+        "--layer-sizes",
+        type=int,
+        nargs="+",
+        default=None,
+        help="Optional hidden sizes override for --encoder-type.",
+    )
+    parser.add_argument(
+        "--run-name",
+        type=str,
+        default=None,
+        help="Optional output subdirectory name under pipeline/ablations/.",
+    )
     args = parser.parse_args()
 
     shared = load_yaml(args.shared_config)
@@ -343,10 +362,32 @@ def main() -> None:
 
     for variant in selected:
         vpath = variant["path"]
-        base = PROJECT_ROOT / "pipeline" / vpath
-        lnn_cfg = load_yaml(base / "lnn" / "config.yaml")
-        ppo_cfg = load_yaml(base / "ppo" / "config.yaml")
+        template_base = PROJECT_ROOT / "pipeline" / vpath
+        if args.encoder_type or args.run_name:
+            run_tag = args.run_name or str(args.encoder_type)
+            base = (
+                PROJECT_ROOT
+                / "pipeline"
+                / "ablations"
+                / str(run_tag)
+                / vpath
+            )
+            ensure_dir(base / "lnn")
+            ensure_dir(base / "ppo")
+        else:
+            base = template_base
+        lnn_cfg = load_yaml(template_base / "lnn" / "config.yaml")
+        ppo_cfg = load_yaml(template_base / "ppo" / "config.yaml")
         lnn_cfg["seed"] = seed
+        if args.encoder_type:
+            lnn_cfg["encoder_type"] = str(args.encoder_type)
+            lnn_cfg["cell_type"] = (
+                str(args.encoder_type)
+                if str(args.encoder_type).lower() in {"cfc", "ltc"}
+                else lnn_cfg.get("cell_type", "cfc")
+            )
+        if args.layer_sizes:
+            lnn_cfg["layer_sizes"] = list(args.layer_sizes)
         if variant["lnn_fee_from_shared"]:
             lnn_cfg["fee_bps"] = fee_bps_shared
         else:
