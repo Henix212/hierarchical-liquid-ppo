@@ -24,6 +24,7 @@ if str(ROOT) not in sys.path:
 import numpy as np
 import pandas as pd
 from scipy.optimize import minimize
+from sklearn.covariance import LedoitWolf
 
 from comparison.metrics import compute_metrics
 from shared.costs import CostModel
@@ -31,6 +32,22 @@ from shared.data_loaders import compute_forward_returns, load_clusters, load_pri
 from shared.portfolio import drift_weights, turnover_l1
 from shared.splits import SplitSpec, slice_by_split
 from shared.utils import PROJECT_ROOT, ensure_dir, load_yaml, setup_logger
+
+
+def _covariance(
+    returns: pd.DataFrame,
+    *,
+    use_ledoit_wolf: bool = True,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Return (mu, cov) estimated on the given returns panel."""
+    clean = returns.dropna()
+    mu = clean.mean().to_numpy(dtype=np.float64)
+    if use_ledoit_wolf and clean.shape[0] > clean.shape[1] + 2:
+        lw = LedoitWolf().fit(clean.to_numpy(dtype=np.float64))
+        cov = np.asarray(lw.covariance_, dtype=np.float64)
+    else:
+        cov = clean.cov().to_numpy(dtype=np.float64)
+    return mu, cov
 
 
 # ---------------------------------------------------------------------------
@@ -130,6 +147,7 @@ def run_mvo_benchmarks(
     output_dir: Path,
     split: str = "test",
     ann: float = 365.0,
+    use_ledoit_wolf: bool = True,
 ) -> dict[str, pd.DataFrame]:
     """Return dict with keys 'max_sharpe' and 'min_var', each a daily history DataFrame."""
     payload = load_clusters()
@@ -139,8 +157,7 @@ def run_mvo_benchmarks(
 
     # Estimate parameters on TRAIN split (+ VAL if available)
     train_returns = slice_by_split(fwd, split_spec, "train")[assets].dropna()
-    mu = train_returns.mean().to_numpy()
-    cov = train_returns.cov().to_numpy()
+    mu, cov = _covariance(train_returns, use_ledoit_wolf=use_ledoit_wolf)
     n = len(assets)
 
     w_minvar = _min_var_weights(cov, n)
@@ -197,6 +214,7 @@ def main() -> None:
         output_dir=out,
         split="test",
         ann=ann,
+        use_ledoit_wolf=True,
     )
 
     for name, hist in results.items():
