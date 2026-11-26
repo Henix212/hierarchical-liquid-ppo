@@ -15,7 +15,8 @@ Daily LNNs allocate *within* risk-asset clusters; a weekly PPO policy allocates 
 | **RL layer** | PPO (Stable-Baselines3) over cluster sleeves + LNN-stables safe sleeve |
 | **Protocol** | Expanding walk-forward folds (`2022`, `2023`, `2024`) + embargo |
 | **Costs** | Fee + impact slippage (`shared/costs.py`), applied consistently at OOS |
-| **Baselines** | Equal-weight, BTC buy-and-hold, Max-Sharpe, Min-Variance, **flat LNN** (no clustering) |
+| **Baselines** | Equal-weight, BTC buy-and-hold, Max-Sharpe / Min-Variance (Ledoit–Wolf), **HRP**, **cross-sectional momentum**, flat LNN / flat PPO |
+| **Ablations** | Encoder swap (CfC / LSTM / GRU / MLP), hierarchy (flat PPO), cost-aware vs frictionless train |
 
 Four training variants isolate the effect of cost awareness and turnover penalties:
 
@@ -66,36 +67,51 @@ Four training variants isolate the effect of cost awareness and turnover penalti
 
 ```text
 hierarchical-liquid-ppo/
+├── configs/                # Experiment YAML (base env, walk-forward, models, baselines)
+├── scripts/                # 01–05 reproduction CLIs
+├── results/                # Aggregated tables / backtests / checkpoints
 ├── shared/                 # Config, splits, costs, loaders, portfolio utils
 ├── clustering/             # Correlation-distance HRP clustering
 ├── pipeline/
-│   ├── common/             # Shared LNN / PPO / backtest implementations
+│   ├── common/             # Shared LNN / PPO / backtest (+ encoder factory)
+│   ├── flat_lnn/           # Flat LNN baseline
+│   ├── flat_ppo/           # Flat PPO hierarchy ablation
+│   ├── ablations/          # Encoder ablation run outputs
 │   ├── no_transaction_costs/      # Model A
 │   ├── with_transaction_costs/    # Model B
 │   ├── no_turnover_penalty/       # Model C
 │   ├── with_turnover_penalty/     # Model D
-│   └── run_walk_forward.py        # Expanding annual walk-forward
-├── comparison/             # Metrics, benchmarks, plots
-├── tests/pipeline/         # Unit tests
-├── data/processed/         # Market panels (parquet; not in git — see data/README.md)
-├── main.ipynb              # Results notebook (loads artifacts, no retrain)
-├── requirements.txt
-└── pyproject.toml
+│   └── run_walk_forward.py
+├── comparison/             # Metrics (incl. DSR), regimes, benchmarks
+├── tests/pipeline/
+├── data/processed/
+├── main.ipynb
+├── pyproject.toml
+├── uv.lock
+├── .python-version
+└── requirements.txt            # legacy / pip mirror (prefer uv)
 ```
 
 ---
 
 ## Quick start
 
-### 1. Environment
+### 1. Environment ([uv](https://docs.astral.sh/uv/))
 
 ```bash
-python -m venv .venv
+# Install uv if needed: https://docs.astral.sh/uv/getting-started/installation/
+uv sync --group dev
+
+# Activate (optional; prefer `uv run …`)
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
+
+# Examples
+uv run pytest tests/pipeline/ -q
+uv run python scripts/01_prepare_data.py
 ```
 
-Requires Python **3.10+** and a working PyTorch install for your platform.
+Requires Python **3.10+** (pinned to **3.12** via `.python-version`). Lockfile: `uv.lock`.  
+Optional notebook stack: `uv sync --group dev --group notebook`.
 
 ### 2. Data
 
@@ -108,28 +124,45 @@ Place cleaned panels under `data/processed/` (see [`data/README.md`](data/README
 
 ### 3. Reproduce the pipeline
 
-From the repository root:
+From the repository root (`PYTHONPATH=.`):
 
 ```bash
-export PYTHONPATH=.
+# 01 — validate panels
+python scripts/01_prepare_data.py
 
-# Clustering (train window only)
-python -m clustering.run_clustering
+# 02 — multi-seed walk-forward (default variant B)
+python scripts/02_train_walk_forward.py --variants B
+# optional: python scripts/02_train_walk_forward.py --seeds 42 0 1 2 3 --variants B
 
-# Full expanding walk-forward (A/B/C/D × folds 2022–2024)
+# 03 — ablations (encoders / A vs B costs / flat PPO)
+python scripts/03_run_ablations.py --which encoders cost flat_ppo
+
+# 04 — classical baselines → results/tables/baselines.csv
+python scripts/04_run_baselines.py
+
+# 05 — fee sensitivity grid → results/tables/fee_sensitivity.csv
+python scripts/05_fee_sensitivity.py
+
+# Regime-conditional metrics
+python -m comparison.regimes
+
+# Legacy full A–D walk-forward + comparison plots
 python -m pipeline.run_walk_forward
-
-# Benchmarks & comparison table / plots
 python -m comparison.compare_models
-
-# Flat LNN baseline (optional; included in comparison as flat_lnn_B)
-python -m pipeline.flat_lnn.run_walk_forward
 
 # Tests
 python -m pytest tests/pipeline/ -q
 ```
 
-Optional single-variant training / backtest entry points live under each `pipeline/<variant>/` folder (see [`pipeline/README.md`](pipeline/README.md)).
+**Transaction costs.** One-way cost on turnover uses `CostModel` in [`shared/costs.py`](shared/costs.py):
+
+\[
+c_t = \underbrace{(\mathrm{fee\_bps} + \mathrm{half\_spread\_bps})/10^4}_{\text{base rate}} \cdot \mathrm{turnover}_t
+\]
+
+(+ optional √impact via `impact_coef`). OOS backtests always apply this model; training variants A–D control whether frictions enter the LNN/PPO objectives.
+
+Optional single-variant entry points live under each `pipeline/<variant>/` folder (see [`pipeline/README.md`](pipeline/README.md)).
 
 ### 4. Explore results
 
@@ -141,6 +174,8 @@ Key outputs:
 |----------|----------|
 | Clusters + diagnostics | `clustering/results/` |
 | Stitched OOS histories | `pipeline/<variant>/backtest/results/` |
+| Ablation runs | `pipeline/ablations/<name>/` |
+| Aggregated tables | `results/tables/` (`baselines.csv`, `fee_sensitivity.csv`, `regime_metrics.csv`) |
 | Comparison table | `comparison/results/comparison_table.csv` |
 | Plots | `comparison/results/plots/` |
 
@@ -171,6 +206,7 @@ Walk-forward folds expand the training window each year (see `pipeline/run_walk_
 3. **LNN-stables safe sleeve** — Separate mini-LNN on a fixed stables set (USDT/USDC/DAI, plus an inner cash leg). This is **not** an HRP cluster; it replaces synthetic meta-cash as PPO’s implementable safe allocation (`safe_sleeve: lnn_stables`, often with cash-proxy training and on-chain evaluation).
 4. **PPO** — Weekly allocation across risk-cluster LNN sleeve returns and the stables safe sleeve.
 5. **Costs** — Same fee / impact model for cost-aware training and for all OOS executions.
+6. **Encoders** — Cluster allocators support `encoder_type ∈ {cfc,ltc,lstm,gru,mlp}` via `pipeline/common/lnn/model.py` (`build_allocator`), with iso-parameter defaults in `param_count.py`.
 
 ---
 
