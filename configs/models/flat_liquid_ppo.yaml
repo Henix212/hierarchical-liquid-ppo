@@ -1,0 +1,6 @@
+# Flat PPO over risk universe (no clustering) — hierarchy ablation.
+name: flat_liquid_ppo
+encoder_type: cfc
+variant: B
+ppo_config: pipeline/flat_ppo/config.yaml
+include_meta_cash: true

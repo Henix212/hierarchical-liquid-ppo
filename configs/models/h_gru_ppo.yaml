@@ -1,0 +1,7 @@
+# Hierarchical PPO + GRU encoder (iso-parameter budget vs liquid).
+name: h_gru_ppo
+variant: B
+encoder_type: gru
+layer_sizes: [96, 96]
+lnn_config: pipeline/with_transaction_costs/lnn/config.yaml
+ppo_config: pipeline/with_transaction_costs/ppo/config.yaml

@@ -1,0 +1,25 @@
+# Expanding annual walk-forward folds (must match pipeline/run_walk_forward.FOLDS).
+embargo_days: 30
+
+folds:
+  - name: "2022"
+    train_start: "2019-01-01"
+    train_end: "2021-06-30"
+    val_start: "2021-07-01"
+    val_end: "2021-12-31"
+    test_start: "2022-01-01"
+    test_end: "2022-12-31"
+  - name: "2023"
+    train_start: "2019-01-01"
+    train_end: "2022-06-30"
+    val_start: "2022-07-01"
+    val_end: "2022-12-31"
+    test_start: "2023-01-01"
+    test_end: "2023-12-31"
+  - name: "2024"
+    train_start: "2019-01-01"
+    train_end: "2023-06-30"
+    val_start: "2023-07-01"
+    val_end: "2023-12-31"
+    test_start: "2024-01-01"
+    test_end: "2024-12-31"

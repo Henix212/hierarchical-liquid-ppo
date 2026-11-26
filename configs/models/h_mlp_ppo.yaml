@@ -1,0 +1,7 @@
+# Hierarchical PPO + MLP encoder (no temporal recurrence; mean-pool then MLP).
+name: h_mlp_ppo
+variant: B
+encoder_type: mlp
+layer_sizes: [200, 200, 200]
+lnn_config: pipeline/with_transaction_costs/lnn/config.yaml
+ppo_config: pipeline/with_transaction_costs/ppo/config.yaml

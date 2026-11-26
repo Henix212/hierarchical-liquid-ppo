@@ -1,0 +1,7 @@
+# Hierarchical PPO + Liquid (CfC) encoder — primary model (variant B).
+name: h_liquid_ppo
+variant: B
+encoder_type: cfc
+layer_sizes: [64, 64]
+lnn_config: pipeline/with_transaction_costs/lnn/config.yaml
+ppo_config: pipeline/with_transaction_costs/ppo/config.yaml

@@ -1,0 +1,7 @@
+# Hierarchical PPO + LSTM encoder (iso-parameter budget vs liquid).
+name: h_lstm_ppo
+variant: B
+encoder_type: lstm
+layer_sizes: [84, 84]
+lnn_config: pipeline/with_transaction_costs/lnn/config.yaml
+ppo_config: pipeline/with_transaction_costs/ppo/config.yaml

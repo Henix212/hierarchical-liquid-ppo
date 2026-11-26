@@ -1,0 +1,19 @@
+# Classical portfolio baselines (same OOS window / cost model as RL agents).
+rebalance_days: 7
+
+equal_weight: {}
+
+mvo:
+  use_ledoit_wolf: true
+  methods: [max_sharpe, min_var]
+
+hrp:
+  linkage: average
+  risk_measure: variance
+
+momentum:
+  lookback_days: 30
+  top_quantile: 0.3
+  weight_scheme: rank  # rank | equal
+
+btc_buy_hold: {}
