@@ -10,7 +10,8 @@ from torch.utils.data import DataLoader
 
 from pipeline.common.lnn.dataset import ClusterLoaders, build_cluster_dataloaders, save_scaler
 from pipeline.common.lnn.losses import PortfolioLoss
-from pipeline.common.lnn.model import LiquidNetwork
+from pipeline.common.lnn.model import build_allocator, normalize_encoder_type
+from pipeline.common.lnn.param_count import layer_sizes_for
 from shared.portfolio import portfolio_return, sequential_prev_weights, softmax_weights
 from shared.splits import SplitSpec
 from shared.utils import ensure_dir, set_seed, setup_logger
@@ -18,7 +19,7 @@ from shared.utils import ensure_dir, set_seed, setup_logger
 
 @torch.no_grad()
 def _val_sortino(
-    model: LiquidNetwork,
+    model: torch.nn.Module,
     loader: DataLoader,
     device: torch.device,
     include_cash: bool,
@@ -41,7 +42,7 @@ def _val_sortino(
 
 
 def train_lnn_model(
-    model: LiquidNetwork,
+    model: torch.nn.Module,
     train_loader: DataLoader,
     val_loader: DataLoader,
     *,
@@ -59,7 +60,7 @@ def train_lnn_model(
     drawdown_weight: float = 0.0,
     cvar_weight: float = 0.0,
     cvar_alpha: float = 0.1,
-) -> LiquidNetwork:
+) -> torch.nn.Module:
     criterion = PortfolioLoss(
         include_cash=include_cash,
         cash_return=cash_return,
@@ -153,11 +154,18 @@ def train_cluster_lnn(
     )
     save_scaler(loaders.scaler, output_dir / "scaler.pkl")
 
-    model = LiquidNetwork(
+    encoder_type = normalize_encoder_type(
+        str(config.get("encoder_type", config.get("cell_type", "cfc")))
+    )
+    layer_sizes = layer_sizes_for(
+        encoder_type,
+        list(config["layer_sizes"]) if config.get("layer_sizes") is not None else None,
+    )
+    model = build_allocator(
+        encoder_type,
         input_dim=loaders.input_dim,
-        layer_sizes=list(config.get("layer_sizes", [64, 64])),
+        layer_sizes=layer_sizes,
         output_dim=loaders.output_dim,
-        cell_type=str(config.get("cell_type", "cfc")),
         pooling=str(config.get("pooling", "mean")),
     ).to(device)
 
@@ -201,8 +209,11 @@ def train_cluster_lnn(
         "include_cash": include_cash,
         "cash_return": cash_return,
         "seq_len": seq_len,
-        "layer_sizes": list(config.get("layer_sizes", [64, 64])),
-        "cell_type": str(config.get("cell_type", "cfc")),
+        "layer_sizes": layer_sizes,
+        "cell_type": encoder_type if encoder_type in {"cfc", "ltc"} else str(
+            config.get("cell_type", "cfc")
+        ),
+        "encoder_type": encoder_type,
         "pooling": str(config.get("pooling", "mean")),
         "cost_aware": cost_aware,
         "checkpoint": str(ckpt),

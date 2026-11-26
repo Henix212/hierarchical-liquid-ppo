@@ -12,8 +12,10 @@ import numpy as np
 import pandas as pd
 import torch
 
+import torch.nn as nn
+
 from pipeline.common.lnn.dataset import build_sequences, prepare_cluster_panel, transform_sequences
-from pipeline.common.lnn.model import LiquidNetwork
+from pipeline.common.lnn.model import build_allocator, normalize_encoder_type
 from shared.costs import CostModel, apply_turnover_cost
 from shared.portfolio import drift_weights, turnover_l1
 from shared.splits import SplitSpec
@@ -22,7 +24,7 @@ from shared.splits import SplitSpec
 @dataclass
 class FrozenClusterLNN:
     cluster_id: int
-    model: LiquidNetwork
+    model: nn.Module
     scaler: Any
     assets: list[str]
     include_cash: bool
@@ -47,11 +49,14 @@ def load_frozen_cluster(
     cdir = _cluster_dir(weights_dir, cluster_id)
     meta = json.loads((cdir / f"{cluster_id}_meta.json").read_text(encoding="utf-8"))
     scaler = joblib.load(cdir / "scaler.pkl")
-    model = LiquidNetwork(
+    encoder_type = normalize_encoder_type(
+        str(meta.get("encoder_type", meta.get("cell_type", "cfc")))
+    )
+    model = build_allocator(
+        encoder_type,
         input_dim=int(meta["input_dim"]),
         layer_sizes=list(meta["layer_sizes"]),
         output_dim=int(meta["output_dim"]),
-        cell_type=str(meta.get("cell_type", "cfc")),
         pooling=str(meta.get("pooling", "mean")),
     )
     state = torch.load(cdir / f"{cluster_id}.pt", map_location=device, weights_only=True)
