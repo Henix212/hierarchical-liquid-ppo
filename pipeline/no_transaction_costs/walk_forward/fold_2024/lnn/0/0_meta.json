@@ -59,9 +59,10 @@
     64
   ],
   "cell_type": "cfc",
+  "encoder_type": "cfc",
   "pooling": "mean",
   "cost_aware": false,
-  "checkpoint": "/Users/hugo/Documents/A ranger/IUM/research/Version_update/pipeline/no_transaction_costs/walk_forward/fold_2024/lnn/0/0.pt",
+  "checkpoint": "C:\\Users\\hugog\\Desktop\\Projet\\IUM\\hierarchical-liquid-ppo\\pipeline\\no_transaction_costs\\walk_forward\\fold_2024\\lnn\\0\\0.pt",
   "n_train": 1289,
   "n_val": 177
 }

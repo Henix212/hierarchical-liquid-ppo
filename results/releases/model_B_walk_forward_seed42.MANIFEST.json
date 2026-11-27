@@ -1,0 +1,10 @@
+{
+    "model":  "B_cost_aware",
+    "window":  "2022-01-01 → 2024-06-30",
+    "final_wealth":  15573.505672559451,
+    "source":  "hlppo_model_B_walk_forward_seed42_BACKUP.zip restore",
+    "restore_cmd":  "Expand-Archive results/releases/model_B_walk_forward_seed42.zip -DestinationPath . -Force",
+    "extract_into":  "repo root (paths start with pipeline/)",
+    "sharpe":  0.78704718421613051,
+    "seed":  42
+}

@@ -41,6 +41,10 @@ data/processed/*.parquet
 **/*.pth
 **/*.ckpt
 **/*.zip
+# Tracked Model B reference package (seed 42 walk-forward)
+!results/releases/
+!results/releases/**
+!results/releases/*.zip
 
 # Training / walk-forward logs
 *.log

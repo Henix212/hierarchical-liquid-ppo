@@ -1,6 +1,6 @@
 {
-  "policy_path": "/Users/hugo/Documents/A ranger/IUM/research/Version_update/pipeline/no_transaction_costs/walk_forward/fold_2023/ppo/best/best_model.zip",
-  "vecnormalize_path": "/Users/hugo/Documents/A ranger/IUM/research/Version_update/pipeline/no_transaction_costs/walk_forward/fold_2023/ppo/vecnormalize.pkl",
+  "policy_path": "C:\\Users\\hugog\\Desktop\\Projet\\IUM\\hierarchical-liquid-ppo\\pipeline\\no_transaction_costs\\walk_forward\\fold_2023\\ppo\\best\\best_model.zip",
+  "vecnormalize_path": "C:\\Users\\hugog\\Desktop\\Projet\\IUM\\hierarchical-liquid-ppo\\pipeline\\no_transaction_costs\\walk_forward\\fold_2023\\ppo\\vecnormalize.pkl",
   "apply_costs": false,
   "total_timesteps": 80000,
   "initial_capital": 10000.0,

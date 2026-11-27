@@ -1,0 +1,53 @@
+{
+  "cluster_id": 1,
+  "assets": [
+    "chiliz_4066",
+    "dogecoin_74",
+    "enjin-coin_2130",
+    "filecoin_2280",
+    "livepeer_3640",
+    "melon_1552",
+    "metal_1788",
+    "numeraire_1732",
+    "prometeus_4120",
+    "quant_3155",
+    "rsk-smart-bitcoin_3626",
+    "swipe_4279",
+    "terra-luna_4172",
+    "uquid-coin_2273",
+    "usdk_4064"
+  ],
+  "feature_names": [
+    "ret_1d",
+    "ret_5d",
+    "ret_20d",
+    "ret_60d",
+    "price_velocity",
+    "price_acceleration",
+    "ewma_vol",
+    "vol_z",
+    "vol_60d",
+    "dd_20d",
+    "dd_60d",
+    "volume_velocity",
+    "rel_volume",
+    "momentum_z",
+    "cluster_corr_20d"
+  ],
+  "input_dim": 225,
+  "output_dim": 15,
+  "include_cash": false,
+  "cash_return": 0.0,
+  "seq_len": 24,
+  "layer_sizes": [
+    64,
+    64
+  ],
+  "cell_type": "cfc",
+  "encoder_type": "cfc",
+  "pooling": "mean",
+  "cost_aware": true,
+  "checkpoint": "C:\\Users\\hugog\\Desktop\\Projet\\IUM\\hierarchical-liquid-ppo\\pipeline\\ablations\\h_liquid_ppo\\with_transaction_costs\\walk_forward\\fold_2022\\lnn\\1\\1.pt",
+  "n_train": 582,
+  "n_val": 184
+}

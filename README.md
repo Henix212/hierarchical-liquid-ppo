@@ -166,7 +166,7 @@ Optional single-variant entry points live under each `pipeline/<variant>/` folde
 
 ### 4. Explore results
 
-Open `main.ipynb` — it loads existing artifacts (clustering diagnostics, equity curves, weight trajectories, comparison tables) without retraining.
+Open `main.ipynb` — **publication results notebook** (read-only). Paper-style narrative: protocol → main table vs baselines → cost / hierarchy / encoder ablations → fee & regime robustness → DSR → supporting diagnostics. Missing artifacts print the exact `uv run …` command to regenerate them.
 
 Key outputs:
 

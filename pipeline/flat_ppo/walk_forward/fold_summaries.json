@@ -1,0 +1,62 @@
+[
+  {
+    "split": "test",
+    "initial_capital": 10000.0,
+    "final_wealth": 3562.0675740950883,
+    "total_return": -0.6437932425904912,
+    "avg_weekly_turnover": 0.30456624547467853,
+    "cumulative_rebalance_cost": 0.07309589891392285,
+    "n_weeks": 48,
+    "n_days": 365,
+    "include_meta_cash": true,
+    "avg_meta_cash": 0.04594718539603861,
+    "avg_btc": 0.0,
+    "safe_sleeve": "cash",
+    "cost_model": {
+      "fee_bps": 50.0,
+      "half_spread_bps": 0.0,
+      "impact_coef": 0.1
+    },
+    "fold": "2022"
+  },
+  {
+    "split": "test",
+    "initial_capital": 10000.0,
+    "final_wealth": 14110.646455264652,
+    "total_return": 0.41106464552646527,
+    "avg_weekly_turnover": 0.33764468853685164,
+    "cumulative_rebalance_cost": 0.08103472524884439,
+    "n_weeks": 48,
+    "n_days": 365,
+    "include_meta_cash": true,
+    "avg_meta_cash": 0.0029561060758125173,
+    "avg_btc": 0.0,
+    "safe_sleeve": "cash",
+    "cost_model": {
+      "fee_bps": 50.0,
+      "half_spread_bps": 0.0,
+      "impact_coef": 0.1
+    },
+    "fold": "2023"
+  },
+  {
+    "split": "test",
+    "initial_capital": 10000.0,
+    "final_wealth": 11100.449825682294,
+    "total_return": 0.11004498256822925,
+    "avg_weekly_turnover": 0.35539652733312527,
+    "cumulative_rebalance_cost": 0.08529516655995006,
+    "n_weeks": 48,
+    "n_days": 366,
+    "include_meta_cash": true,
+    "avg_meta_cash": 0.05760129138955172,
+    "avg_btc": 0.0,
+    "safe_sleeve": "cash",
+    "cost_model": {
+      "fee_bps": 50.0,
+      "half_spread_bps": 0.0,
+      "impact_coef": 0.1
+    },
+    "fold": "2024"
+  }
+]

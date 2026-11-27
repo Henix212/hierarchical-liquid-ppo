@@ -4,10 +4,10 @@
   "linkage": "average",
   "partition": "hrp_recursive_bisection",
   "n_clusters": 3,
-  "best_silhouette": 0.017485117711694975,
+  "best_silhouette": 0.017485117711694958,
   "silhouette_scores": {
-    "3": 0.017485117711694975,
-    "4": -0.026814610178617863
+    "3": 0.017485117711694958,
+    "4": -0.02681461017861787
   },
   "stability_mean_ari": 0.5048268733850129,
   "formation_window": {

@@ -1,0 +1,41 @@
+{
+  "cluster_id": 0,
+  "assets": [
+    "tether_825",
+    "usd-coin_3408",
+    "multi-collateral-dai_4943"
+  ],
+  "feature_names": [
+    "ret_1d",
+    "ret_5d",
+    "ret_20d",
+    "ret_60d",
+    "price_velocity",
+    "price_acceleration",
+    "ewma_vol",
+    "vol_z",
+    "vol_60d",
+    "dd_20d",
+    "dd_60d",
+    "volume_velocity",
+    "rel_volume",
+    "momentum_z",
+    "cluster_corr_20d"
+  ],
+  "input_dim": 45,
+  "output_dim": 3,
+  "include_cash": false,
+  "cash_return": 0.0,
+  "seq_len": 24,
+  "layer_sizes": [
+    84,
+    84
+  ],
+  "cell_type": "cfc",
+  "encoder_type": "lstm",
+  "pooling": "mean",
+  "cost_aware": true,
+  "checkpoint": "C:\\Users\\hugog\\Desktop\\Projet\\IUM\\hierarchical-liquid-ppo\\pipeline\\ablations\\h_lstm_ppo\\with_transaction_costs\\walk_forward\\fold_2022\\lnn_stable\\0\\0.pt",
+  "n_train": 478,
+  "n_val": 184
+}

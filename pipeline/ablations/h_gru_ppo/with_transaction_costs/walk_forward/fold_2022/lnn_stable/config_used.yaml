@@ -1,0 +1,20 @@
+seed: 42
+seq_len: 24
+batch_size: 64
+layer_sizes:
+- 96
+- 96
+cell_type: cfc
+pooling: mean
+include_cash: false
+cash_return: 0.0
+lr: 0.001
+epochs: 30
+patience: 6
+turnover_cost_weight: 0.05
+turnover_exclude_cash: false
+drawdown_weight: 0.15
+cvar_weight: 0.0
+cvar_alpha: 0.1
+encoder_type: gru
+fee_bps: 50.0

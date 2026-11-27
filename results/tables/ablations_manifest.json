@@ -1,0 +1,53 @@
+[
+  {
+    "ablation": "h_liquid_ppo",
+    "encoder_type": "cfc",
+    "layer_sizes": [
+      64,
+      64
+    ],
+    "seed": 42
+  },
+  {
+    "ablation": "h_lstm_ppo",
+    "encoder_type": "lstm",
+    "layer_sizes": [
+      84,
+      84
+    ],
+    "seed": 42
+  },
+  {
+    "ablation": "h_gru_ppo",
+    "encoder_type": "gru",
+    "layer_sizes": [
+      96,
+      96
+    ],
+    "seed": 42
+  },
+  {
+    "ablation": "h_mlp_ppo",
+    "encoder_type": "mlp",
+    "layer_sizes": [
+      200,
+      200,
+      200
+    ],
+    "seed": 42
+  },
+  {
+    "ablation": "frictionless_train_A",
+    "note": "Trained without frictions; OOS backtest always applies shared CostModel.",
+    "seed": 42
+  },
+  {
+    "ablation": "cost_aware_train_B",
+    "note": "Trained and evaluated with frictions.",
+    "seed": 42
+  },
+  {
+    "ablation": "flat_liquid_ppo",
+    "seed": 42
+  }
+]

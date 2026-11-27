@@ -1,0 +1,73 @@
+{
+  "walk_forward": true,
+  "folds": [
+    {
+      "split": "test",
+      "initial_capital": 10000.0,
+      "final_wealth": 5008.797412796897,
+      "total_return": -0.4991202587203103,
+      "avg_weekly_turnover": 0.035618204544404994,
+      "cumulative_rebalance_cost": 0.008548369090657199,
+      "n_weeks": 48,
+      "n_days": 365,
+      "include_meta_cash": true,
+      "avg_meta_cash": 0.3119723894463684,
+      "avg_btc": 0.0,
+      "safe_sleeve": "ew_stables",
+      "cost_model": {
+        "fee_bps": 50.0,
+        "half_spread_bps": 0.0,
+        "impact_coef": 0.1
+      },
+      "fold": "2022"
+    },
+    {
+      "split": "test",
+      "initial_capital": 10000.0,
+      "final_wealth": 15165.753602015177,
+      "total_return": 0.5165753602015177,
+      "avg_weekly_turnover": 0.11580150761552116,
+      "cumulative_rebalance_cost": 0.027213354289647478,
+      "n_weeks": 47,
+      "n_days": 358,
+      "include_meta_cash": true,
+      "avg_meta_cash": 0.43057171219502044,
+      "avg_btc": 0.0,
+      "safe_sleeve": "ew_stables",
+      "cost_model": {
+        "fee_bps": 50.0,
+        "half_spread_bps": 0.0,
+        "impact_coef": 0.1
+      },
+      "fold": "2023"
+    },
+    {
+      "split": "test",
+      "initial_capital": 10000.0,
+      "final_wealth": 9414.449364924521,
+      "total_return": -0.05855506350754791,
+      "avg_weekly_turnover": 0.16399991559949526,
+      "cumulative_rebalance_cost": 0.018039990715944476,
+      "n_weeks": 22,
+      "n_days": 182,
+      "include_meta_cash": true,
+      "avg_meta_cash": 0.18613865477654382,
+      "avg_btc": 0.0,
+      "safe_sleeve": "ew_stables",
+      "cost_model": {
+        "fee_bps": 50.0,
+        "half_spread_bps": 0.0,
+        "impact_coef": 0.1
+      },
+      "fold": "2024"
+    }
+  ],
+  "initial_capital": 10000.0,
+  "final_wealth": 7151.421669722332,
+  "total_return": -0.2848578330277668,
+  "avg_weekly_turnover": 0.09196874204487035,
+  "cumulative_rebalance_cost": 0.05380171409624915,
+  "n_weeks": 117,
+  "n_days": 905,
+  "avg_meta_cash": 0.3292694428690222
+}
